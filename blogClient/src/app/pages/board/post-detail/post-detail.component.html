@@ -1,0 +1,17 @@
+<div class="post-detail" *ngIf="post">
+  <div class="header">
+    <h1>{{ post.title }}</h1>
+    <div class="meta">
+      <span>작성자: {{ post.authorName }}</span>
+      <span>작성일: {{ post.createdAt | date:'yyyy-MM-dd HH:mm' }}</span>
+      <span *ngIf="post.updatedAt">수정일: {{ post.updatedAt | date:'yyyy-MM-dd HH:mm' }}</span>
+    </div>
+  </div>
+
+  <div class="content" [innerText]="post.content"></div>
+
+  <div class="actions" *ngIf="post.canEditOrDelete && auth.isLoggedIn()">
+    <button (click)="editPost()">수정</button>
+    <button (click)="deletePost()">삭제</button>
+  </div>
+</div>

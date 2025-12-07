@@ -1,0 +1,23 @@
+<div class="user-role">
+  <h2>사용자 권한 관리</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>사용자</th>
+        <th *ngFor="let r of roles">{{ r.name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.userName }}</td>
+        <td *ngFor="let r of roles">
+          <input
+            type="checkbox"
+            [checked]="hasRole(u, r)"
+            (change)="toggleRole(u, r)" />
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

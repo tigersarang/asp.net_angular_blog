@@ -1,0 +1,8 @@
+<div class="category-menu">
+  <h3>카테고리</h3>
+  <ul>
+    <li *ngFor="let c of categories" (click)="goToCategory(c)">
+      {{ c.name }}
+    </li>
+  </ul>
+</div>

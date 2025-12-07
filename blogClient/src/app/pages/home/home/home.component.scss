@@ -1,0 +1,71 @@
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+
+  .hero {
+    padding: 1.5rem 1rem;
+    background: #eff6ff;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #4b5563;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #3b82f6;
+      background: #fff;
+      color: #1d4ed8;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+
+      &.primary {
+        background: #3b82f6;
+        color: #fff;
+      }
+
+      &.outline {
+        background: #fff;
+      }
+
+      &:hover {
+        opacity: .9;
+      }
+    }
+
+    .welcome {
+      margin-left: 0.5rem;
+      color: #374151;
+    }
+  }
+
+  .info {
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+
+      li {
+        margin-bottom: 0.25rem;
+      }
+    }
+  }
+}

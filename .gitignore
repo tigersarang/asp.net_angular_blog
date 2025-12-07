@@ -1,0 +1,144 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db
+
+
+##############################
+# Build 결과물
+##############################
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+Debug/
+Release/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.dbg
+
+##############################
+# Visual Studio 관련
+##############################
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+##############################
+# 패키지 / 의존성
+##############################
+packages/
+*.nupkg
+package-lock.json
+npm-debug.log
+node_modules/
+
+##############################
+# ASP.NET Core / .NET Core 빌드
+##############################
+*.deps.json
+*.runtimeconfig.json
+*.mvc.options.json
+*.staticwebassets.runtime.json
+*.staticwebassets.build.json
+*.staticwebassets.xml
+
+##############################
+# 환경 설정 파일
+##############################
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.json
+*.env
+*.local
+
+##############################
+# Publish 관련
+##############################
+publish/
+wwwroot/lib/
+BundleArtifacts/
+BundleOutput/
+
+##############################
+# 로그 파일
+##############################
+*.log
+logs/
+Logging/
+
+##############################
+# 리샤퍼 / JetBrains
+##############################
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+##############################
+# 테스트 결과
+##############################
+TestResults/
+*.coverage
+*.coveragexml
+
+##############################
+# IIS / IIS Express
+##############################
+iisexpress/
+*.vspscc
+*.vssscc
+
+##############################
+# 기타 IDE / OS 파일
+##############################
+Thumbs.db
+Desktop.ini
+*.DS_Store
+*.swp
+*.tmp

@@ -1,0 +1,33 @@
+<div class="post-list">
+<div class="post-list">
+  <div class="list-header">
+    <h2>{{ categoryName || ('게시판 #' + categoryId) }}</h2>
+
+    <button *ngIf="auth.isLoggedIn()" (click)="newPost()">글쓰기</button>
+  </div>
+
+  <!-- 이하 동일 -->
+</div>
+
+
+  <table *ngIf="posts.length > 0; else empty">
+    <thead>
+      <tr>
+        <th>제목</th>
+        <th>작성자</th>
+        <th>작성일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of posts" [routerLink]="['/posts', p.id]">
+        <td>{{ p.title }}</td>
+        <td>{{ p.authorName }}</td>
+        <td>{{ p.createdAt | date:'yyyy-MM-dd HH:mm' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #empty>
+    <p>게시글이 없습니다.</p>
+  </ng-template>
+</div>

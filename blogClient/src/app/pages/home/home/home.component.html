@@ -1,0 +1,28 @@
+<div class="home">
+  <section class="hero">
+    <h1>환영합니다 👋</h1>
+    <p>좌측 메뉴에서 카테고리를 선택해 게시판을 둘러보세요.</p>
+
+    <div class="actions">
+      <a routerLink="/categories/1" class="btn primary">게시판 바로가기</a>
+
+      <ng-container *ngIf="!auth.isLoggedIn(); else loggedIn">
+        <a routerLink="/login" class="btn">로그인</a>
+        <a routerLink="/register" class="btn outline">회원가입</a>
+      </ng-container>
+
+      <ng-template #loggedIn>
+        <span class="welcome">안녕하세요, {{ auth.userName }}님 😊</span>
+      </ng-template>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>기능 안내</h2>
+    <ul>
+      <li>로그인한 사용자만 <strong>글쓰기</strong> 가능</li>
+      <li>게시글 <strong>수정/삭제</strong>는 작성자 또는 Admin만 가능</li>
+      <li>Admin은 <strong>권한(Role)</strong>을 생성하고 사용자에게 부여/해제 가능</li>
+    </ul>
+  </section>
+</div>

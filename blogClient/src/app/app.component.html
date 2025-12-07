@@ -1,0 +1,28 @@
+<div class="layout">
+  <header class="header">
+    <button class="menu-toggle" (click)="toggleSidebar()">☰</button>
+    <div class="logo" routerLink="/">My Blog</div>
+
+    <div class="spacer"></div>
+
+    <ng-container *ngIf="auth.isLoggedIn(); else guestMenu">
+      <span class="user">안녕하세요, {{ auth.userName }}님</span>
+      <a routerLink="/admin/roles" *ngIf="auth.isAdmin()">관리자</a>
+      <button (click)="logout()">로그아웃</button>
+    </ng-container>
+    <ng-template #guestMenu>
+      <a routerLink="/login">로그인</a>
+      <a routerLink="/register">회원가입</a>
+    </ng-template>
+  </header>
+
+  <div class="content">
+    <aside class="sidebar" [class.sidebar-collapsed]="!sidebarOpen">
+      <app-category-menu></app-category-menu>
+    </aside>
+
+    <main class="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

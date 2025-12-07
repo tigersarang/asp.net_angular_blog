@@ -1,0 +1,74 @@
+<div class="post-edit">
+  <h2>{{ isEditMode ? '글 수정' : '새 글 쓰기' }}</h2>
+
+  <form #form="ngForm" (ngSubmit)="save()">
+    <!-- 제목 -->
+    <div class="form-group">
+      <label for="title">제목</label>
+      <input
+        id="title"
+        name="title"
+        type="text"
+        [(ngModel)]="title"
+        required
+        placeholder="제목을 입력하세요" />
+    </div>
+
+    <!-- 카테고리: 새 글일 때 select, 수정일 때 readonly 표시 -->
+    <div class="form-group" *ngIf="!isEditMode; else readonlyCategory">
+      <label for="categoryId">카테고리</label>
+      <select
+        id="categoryId"
+        name="categoryId"
+        [(ngModel)]="categoryId"
+        required>
+        <option *ngIf="categoryId == null" [ngValue]="null" disabled>
+          카테고리를 선택하세요
+        </option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+    </div>
+
+    <ng-template #readonlyCategory>
+      <div class="form-group">
+        <label>카테고리</label>
+        <div class="readonly">
+          {{ currentCategoryName || '알 수 없는 카테고리' }}
+        </div>
+      </div>
+    </ng-template>
+
+    <!-- 🔥 내용: ngx-editor 사용 -->
+    <div class="form-group">
+      <label>내용</label>
+
+      <ngx-editor-menu [editor]="editor"> </ngx-editor-menu>
+      <!-- 에디터 본문 -->
+      <ngx-editor
+        class="post-editor"
+        [editor]="editor"
+        [(ngModel)]="content"
+        [ngModelOptions]="{ standalone: true }"
+        placeholder="내용을 입력하세요">
+      </ngx-editor>
+    </div>
+
+    <!-- 버튼 -->
+    <div class="actions">
+      <button
+        type="submit"
+        [disabled]="form.invalid || saving">
+        {{ saving ? '저장 중...' : (isEditMode ? '수정 완료' : '작성 완료') }}
+      </button>
+
+      <button
+        type="button"
+        class="secondary"
+        (click)="cancel()">
+        취소
+      </button>
+    </div>
+  </form>
+</div>
